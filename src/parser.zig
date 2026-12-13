@@ -276,9 +276,9 @@ pub fn Parser(comptime Iterator: type) type {
             if (opt.value_ref.value_data.is_bool) {
                 const arena_alloc = self.arena.allocator();
                 if (option_interpretation.value) |opt_value| {
-                    var lw = try arena_alloc.alloc(u8, opt_value.len);
+                    const lw = try arena_alloc.alloc(u8, opt_value.len);
 
-                    lw = std.ascii.lowerString(lw, opt_value);
+                    std.ascii.lowerString(lw, opt_value);
                     opt.value_ref.put(lw, self.orig_allocator) catch |err| {
                         self.error_data = ErrorData{ .invalid_value = .{
                             .entity_type = .option,
@@ -293,9 +293,9 @@ pub fn Parser(comptime Iterator: type) type {
 
                 if (self.nextArg()) |arg| {
                     if (arg.len > 0 and arg[0] != '-') {
-                        var lw = try arena_alloc.alloc(u8, arg.len);
+                        const lw = try arena_alloc.alloc(u8, arg.len);
 
-                        lw = std.ascii.lowerString(lw, arg);
+                        std.ascii.lowerString(lw, arg);
                         if (std.mem.eql(u8, lw, str_true) or std.mem.eql(u8, lw, str_false)) {
                             try opt.value_ref.put(lw, self.orig_allocator);
                             return;

@@ -38,7 +38,6 @@ pub fn build(b: *std.Build) void {
         });
         simple.root_module.addImport("cli", lib_mod);
         b.installArtifact(simple);
-        b.default_step.dependOn(&simple.step);
     }
 
     // Examples short
@@ -55,7 +54,6 @@ pub fn build(b: *std.Build) void {
         });
         short.root_module.addImport("cli", lib_mod);
         b.installArtifact(short);
-        b.default_step.dependOn(&short.step);
     }
 
     // Docs
